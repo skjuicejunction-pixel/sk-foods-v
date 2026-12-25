@@ -214,10 +214,10 @@ setSuccess("❌ Failed to send enquiry. Please try again.");  }
                 </h4>
 
                 <a
-                  href="mailto:skjuicejunction@gmail.com"
+                  href="mailto:info@sk-foods.co.in"
                   className="text-gray-600 hover:text-green-700"
                 >
-                  skjuicejunction@gmail.com
+                  info@sk-foods.co.in
                 </a>
               </div>
 
@@ -229,7 +229,7 @@ setSuccess("❌ Failed to send enquiry. Please try again.");  }
                 <p className="text-gray-600 mt-2">
                   Monday – Sunday
                   <br />
-                  8:00 AM – 8:00 PM
+                  4:00 AM – 11:00 PM
                 </p>
               </div>
 
