@@ -55,7 +55,7 @@ export const metadata: Metadata = {
 
 const businessSchema = {
   "@context": "https://schema.org",
-  "@type": "Caterer",
+  "@type": "LocalBusiness",
   name: "SK Foods",
   url: "https://sk-foods.co.in",
   description:
