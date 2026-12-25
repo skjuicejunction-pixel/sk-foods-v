@@ -3,12 +3,18 @@ import "./globals.css";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "SK Foods | Corporate Catering & Food Solutions",
+  metadataBase: new URL("https://sk-foods.co.in"),
+
+  title: "SK Foods | Corporate Catering & Food Solutions in Bengaluru",
 
   description:
-    "SK Foods provides corporate catering, pantry management, corporate cafeteria services, fresh juice, snacks and food solutions.",
+    "SK Foods provides corporate catering, pantry management, corporate cafeteria services, tuck shop, fresh juices, healthy snacks and food solutions in Bengaluru.",
 
-  metadataBase: new URL("https://sk-foods.co.in"),
+  applicationName: "SK Foods",
+
+  alternates: {
+    canonical: "/",
+  },
 
   icons: {
     icon: "/favicon.png",
@@ -23,10 +29,27 @@ export const metadata: Metadata = {
   openGraph: {
     title: "SK Foods | Quality You Can Taste",
     description:
-      "Explore SK Foods for quality food, snacks and catering solutions.",
+      "Discover SK Foods for corporate catering, pantry management, fresh juices, snacks and food solutions in Bengaluru.",
     url: "https://sk-foods.co.in",
     siteName: "SK Foods",
+    locale: "en_IN",
     type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "SK Foods | Corporate Catering & Food Solutions",
+    description:
+      "Corporate catering, pantry management, fresh juices and healthy snacks by SK Foods.",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
   },
 };
 
