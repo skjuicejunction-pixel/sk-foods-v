@@ -145,17 +145,17 @@ export default function Footer() {
               <p>
                 📧{" "}
                 <a
-                  href="mailto:skjuicejunction@gmail.com"
+                  href="mailto:info@sk-foods.co.in"
                   className="hover:text-yellow-300 transition"
                 >
-                  skjuicejunction@gmail.com
+                  info@sk-foods.co.in
                 </a>
               </p>
 
               <p>
                 🕒 Monday – Sunday
                 <br />
-                8:00 AM – 8:00 PM
+                4:00 AM – 11:00 PM
               </p>
 
             </div>
