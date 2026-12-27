@@ -1,3 +1,4 @@
+
 export default function WhyChoose() {
   const features = [
     {
@@ -20,9 +21,9 @@ export default function WhyChoose() {
     },
     {
       icon: "☕",
-      title: "Pantry Management",
+      title: "Office Snacks & Refreshments",
       description:
-        "Complete pantry management including tea, coffee, beverages and office snacks.",
+        "Fresh tea, coffee, juices, breakfast and delicious snacks delivered to corporate workplaces.",
     },
     {
       icon: "📦",
@@ -93,7 +94,7 @@ export default function WhyChoose() {
             Trusted Corporate Food Partner
           </h3>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8 text-center">
 
             <div>
               <div className="text-4xl mb-2">🛡️</div>
@@ -113,6 +114,16 @@ export default function WhyChoose() {
             <div>
               <div className="text-4xl mb-2">🚚</div>
               <p className="font-semibold">Reliable Delivery</p>
+            </div>
+
+            <div className="col-span-2 md:col-span-1">
+              <div className="text-4xl mb-2">📋</div>
+              <p className="font-semibold text-green-700">
+                GST Registered
+              </p>
+              <p className="text-sm text-gray-600 mt-2">
+                29CQMPB5209G1ZU
+              </p>
             </div>
 
           </div>
