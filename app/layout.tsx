@@ -5,16 +5,27 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   metadataBase: new URL("https://sk-foods.co.in"),
 
-  title: "SK Foods | Corporate Catering & Food Solutions in Bengaluru",
+  title: {
+    default: "SK Foods | Corporate Catering & Food Solutions in Bengaluru",
+    template: "%s | SK Foods",
+  },
 
   description:
-    "SK Foods provides corporate catering, pantry management, corporate cafeteria services, tuck shop, fresh juices, healthy snacks and food solutions in Bengaluru.",
+    "SK Foods provides corporate catering, office food solutions, pantry services, fresh juices, healthy snacks and customised food packages in Bengaluru.",
 
   applicationName: "SK Foods",
 
-  alternates: {
-    canonical: "/",
-  },
+  keywords: [
+    "SK Foods",
+    "Corporate Catering Bangalore",
+    "Corporate Catering Bengaluru",
+    "Office Food Services",
+    "Corporate Pantry Management",
+    "Office Snacks Delivery",
+    "Fresh Juices Bangalore",
+    "Corporate Event Catering",
+    "Bulk Food Orders Bangalore",
+  ],
 
   icons: {
     icon: "/favicon.png",
@@ -27,9 +38,9 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "SK Foods | Quality You Can Taste",
+    title: "SK Foods | Corporate Catering & Food Solutions",
     description:
-      "Discover SK Foods for corporate catering, pantry management, fresh juices, snacks and food solutions in Bengaluru.",
+      "Discover corporate catering, office food solutions, fresh juices, snacks and customised food packages from SK Foods.",
     url: "https://sk-foods.co.in",
     siteName: "SK Foods",
     locale: "en_IN",
@@ -40,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SK Foods | Corporate Catering & Food Solutions",
     description:
-      "Corporate catering, pantry management, fresh juices and healthy snacks by SK Foods.",
+      "Corporate catering, office food solutions, fresh juices and snacks by SK Foods.",
   },
 
   robots: {
@@ -59,7 +70,7 @@ const businessSchema = {
   name: "SK Foods",
   url: "https://sk-foods.co.in",
   description:
-    "SK Foods provides corporate catering, pantry management, cafeteria services, tuck shop, fresh juices and healthy snacks in Bengaluru.",
+    "Corporate catering, office food solutions, fresh juices, snacks and customised food packages in Bengaluru.",
   email: "info@sk-foods.co.in",
   telephone: "+919603022970",
   address: {
@@ -87,8 +98,8 @@ const businessSchema = {
         "Saturday",
         "Sunday",
       ],
-      opens: "08:00",
-      closes: "20:00",
+      opens: "04:00",
+      closes: "23:00",
     },
   ],
 };
