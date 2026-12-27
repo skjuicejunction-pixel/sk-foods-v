@@ -24,7 +24,6 @@ export default function CartPage() {
 
   if (!mounted) return null;
 
-  // Get today's date in local time (YYYY-MM-DD)
   const today = (() => {
     const now = new Date();
     const year = now.getFullYear();
@@ -47,40 +46,93 @@ export default function CartPage() {
       return;
     }
 
-    // Prevent past dates
     if (!date || date < today) {
       alert("Please select today or a future event date.");
       return;
     }
 
+    const formattedDate = new Date(
+      `${date}T00:00:00`
+    ).toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric",
+    });
+
     const selectedItems = items
       .map(
-        (item) =>
-          `${item.name} (${item.category}) - Quantity: ${item.quantity}`
+        (item, index) =>
+          `${String(index + 1).padStart(2, "0")}. ${item.name}\n     Category: ${item.category}\n     Quantity: ${item.quantity}`
       )
-      .join("\n");
+      .join("\n\n");
+
+    const divider = "━━━━━━━━━━━━━━━━━━━━━━";
 
     const message = `
-SK FOODS - QUOTATION REQUEST
+🟢 *SK FOODS*
+*CORPORATE CATERING & FOOD SOLUTIONS*
+Fresh Food • Trusted Service • Reliable Delivery
 
-Company: ${company}
-Contact Person: ${name}
-Mobile: ${phone}
-Email: ${email}
-Number of People: ${people}
-Event Date: ${date}
-Delivery Location: ${location}
+${divider}
 
-SELECTED MENU ITEMS:
+📋 *QUOTATION REQUEST*
+
+Dear SK Foods Team,
+
+Please find below our quotation requirements.
+
+${divider}
+
+👤 *01. CUSTOMER DETAILS*
+
+🏢 *Company:* ${company}
+👨 *Contact Person:* ${name}
+📱 *Mobile:* ${phone}
+📧 *Email:* ${email || "Not provided"}
+
+${divider}
+
+📅 *02. EVENT / DELIVERY DETAILS*
+
+👥 *Number of People:* ${people}
+📆 *Event Date:* ${formattedDate}
+📍 *Delivery Location:*
+${location}
+
+${divider}
+
+🍽️ *03. SELECTED MENU ITEMS*
 
 ${selectedItems}
 
-Additional Requirements:
-${requirements}
+${divider}
 
-Please share your quotation.
+📝 *04. ADDITIONAL REQUIREMENTS*
 
-Thank you.
+${requirements.trim() || "No additional requirements."}
+
+${divider}
+
+📊 *ORDER SUMMARY*
+
+Total Menu Types: ${items.length}
+Total Item Quantity: ${totalItems}
+
+${divider}
+
+💬 *QUOTATION REQUEST*
+
+Please review the above requirements and share your best quotation, including delivery charges and applicable GST.
+
+Thank you for choosing SK Foods!
+
+*SK FOODS*
+📞 +91 96030 22970
+📞 +91 96061 17074
+📧 info@sk-foods.co.in
+🌐 www.sk-foods.co.in
+
+_Fresh Food. Trusted Service. Lasting Partnerships._
 `;
 
     window.open(
@@ -228,7 +280,6 @@ Thank you.
                 className="rounded-lg border p-3 text-gray-800"
               />
 
-              {/* Event Date - Today or Future Only */}
               <div>
                 <label className="mb-2 block font-semibold text-gray-700">
                   Event / Delivery Date
