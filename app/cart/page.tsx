@@ -46,6 +46,16 @@ export default function CartPage() {
       return;
     }
 
+    if (!/^[0-9]{10}$/.test(phone)) {
+      alert("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+
+    if (!/^[A-Za-z ]{1,60}$/.test(name.trim())) {
+      alert("Please enter a valid contact person name using letters only.");
+      return;
+    }
+
     if (!date || date < today) {
       alert("Please select today or a future event date.");
       return;
@@ -62,7 +72,7 @@ export default function CartPage() {
     const selectedItems = items
       .map(
         (item, index) =>
-          `${String(index + 1).padStart(2, "0")}. ${item.name}\n     Category: ${item.category}\n     Quantity: ${item.quantity}`
+          `${String(index + 1).padStart(2, "0")}. ${item.name}\n   Category: ${item.category}\n   Quantity: ${item.quantity}`
       )
       .join("\n\n");
 
@@ -75,20 +85,20 @@ Fresh Food • Trusted Service • Reliable Delivery
 
 ${divider}
 
-📋 *QUOTATION REQUEST*
+*QUOTATION REQUEST*
 
 Dear SK Foods Team,
 
-Please find below our quotation requirements.
+We would like to request a quotation for the following requirements. Please review the details below and share your best quotation.
 
 ${divider}
 
 👤 *01. CUSTOMER DETAILS*
 
-🏢 *Company:* ${company}
-👨 *Contact Person:* ${name}
+🏢 *Company:* ${company.trim()}
+👨 *Contact Person:* ${name.trim()}
 📱 *Mobile:* ${phone}
-📧 *Email:* ${email || "Not provided"}
+📧 *Email:* ${email.trim() || "Not provided"}
 
 ${divider}
 
@@ -97,7 +107,7 @@ ${divider}
 👥 *Number of People:* ${people}
 📆 *Event Date:* ${formattedDate}
 📍 *Delivery Location:*
-${location}
+${location.trim()}
 
 ${divider}
 
@@ -120,17 +130,17 @@ Total Item Quantity: ${totalItems}
 
 ${divider}
 
-💬 *QUOTATION REQUEST*
+*QUOTATION REQUEST*
 
-Please review the above requirements and share your best quotation, including delivery charges and applicable GST.
+Kindly share your best quotation, including delivery charges and applicable GST.
 
-Thank you for choosing SK Foods!
+Thank you for considering SK Foods. We look forward to your response.
 
 *SK FOODS*
 📞 +91 96030 22970
 📞 +91 96061 17074
 📧 info@sk-foods.co.in
-🌐 www.sk-foods.co.in
+🌐 https://sk-foods.co.in
 
 _Fresh Food. Trusted Service. Lasting Partnerships._
 `;
@@ -158,7 +168,6 @@ _Fresh Food. Trusted Service. Lasting Partnerships._
 
         {/* Selected Cart Items */}
         <section className="rounded-2xl bg-white p-6 shadow-lg md:p-8">
-
           <div className="mb-6 flex items-center justify-between">
             <h2 className="text-2xl font-bold text-green-800">
               Selected Menu Items
@@ -237,31 +246,59 @@ _Fresh Food. Trusted Service. Lasting Partnerships._
 
             <div className="grid gap-5 md:grid-cols-2">
 
+              {/* Company Name */}
               <input
                 required
+                type="text"
                 placeholder="Company Name"
                 value={company}
                 onChange={(e) => setCompany(e.target.value)}
                 className="rounded-lg border p-3 text-gray-800"
               />
 
+              {/* Contact Person */}
               <input
                 required
+                type="text"
                 placeholder="Contact Person"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                maxLength={60}
+                pattern="[A-Za-z ]+"
+                title="Please enter letters and spaces only."
+                onChange={(e) =>
+                  setName(
+                    e.target.value.replace(/[^a-zA-Z ]/g, "")
+                  )
+                }
                 className="rounded-lg border p-3 text-gray-800"
               />
 
-              <input
-                required
-                type="tel"
-                placeholder="Mobile Number"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="rounded-lg border p-3 text-gray-800"
-              />
+              {/* Mobile Number */}
+              <div>
+                <input
+                  required
+                  type="tel"
+                  inputMode="numeric"
+                  placeholder="10-Digit Mobile Number"
+                  value={phone}
+                  maxLength={10}
+                  minLength={10}
+                  pattern="[0-9]{10}"
+                  title="Please enter exactly 10 digits."
+                  onChange={(e) =>
+                    setPhone(
+                      e.target.value.replace(/\D/g, "").slice(0, 10)
+                    )
+                  }
+                  className="w-full rounded-lg border p-3 text-gray-800"
+                />
 
+                <p className="mt-1 text-xs text-gray-500">
+                  Enter exactly 10 digits.
+                </p>
+              </div>
+
+              {/* Email */}
               <input
                 type="email"
                 placeholder="Email Address"
@@ -270,6 +307,7 @@ _Fresh Food. Trusted Service. Lasting Partnerships._
                 className="rounded-lg border p-3 text-gray-800"
               />
 
+              {/* Number of People */}
               <input
                 required
                 type="number"
@@ -280,6 +318,7 @@ _Fresh Food. Trusted Service. Lasting Partnerships._
                 className="rounded-lg border p-3 text-gray-800"
               />
 
+              {/* Event Date */}
               <div>
                 <label className="mb-2 block font-semibold text-gray-700">
                   Event / Delivery Date
@@ -298,17 +337,19 @@ _Fresh Food. Trusted Service. Lasting Partnerships._
                   Past dates are not accepted.
                 </p>
               </div>
-
             </div>
 
+            {/* Delivery Location */}
             <input
               required
+              type="text"
               placeholder="Delivery Location / Office Address"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
               className="w-full rounded-lg border p-3 text-gray-800"
             />
 
+            {/* Additional Requirements */}
             <textarea
               rows={4}
               placeholder="Additional requirements, food preferences or instructions"
@@ -317,6 +358,7 @@ _Fresh Food. Trusted Service. Lasting Partnerships._
               className="w-full rounded-lg border p-3 text-gray-800"
             />
 
+            {/* Submit */}
             <button
               type="submit"
               className="w-full rounded-xl bg-green-700 px-6 py-4 font-bold text-white hover:bg-green-800"
@@ -328,10 +370,8 @@ _Fresh Food. Trusted Service. Lasting Partnerships._
               No prices displayed. Your quotation will be prepared by SK Foods.
               Your order is not confirmed until accepted by SK Foods.
             </p>
-
           </form>
         )}
-
       </div>
     </main>
   );

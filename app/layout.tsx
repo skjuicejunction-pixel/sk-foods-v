@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "SK Foods provides corporate catering, office food solutions, pantry services, fresh juices, healthy snacks and customised food packages in Bengaluru.",
+    "SK Foods provides corporate catering, office food delivery, fresh juices, healthy snacks, breakfast, bakery products and customised food packages across Bengaluru.",
 
   applicationName: "SK Foods",
 
@@ -19,12 +19,14 @@ export const metadata: Metadata = {
     "SK Foods",
     "Corporate Catering Bangalore",
     "Corporate Catering Bengaluru",
-    "Office Food Services",
-    "Corporate Pantry Management",
+    "Corporate Food Delivery Bangalore",
     "Office Snacks Delivery",
-    "Fresh Juices Bangalore",
     "Corporate Event Catering",
+    "Fresh Juices Bangalore",
+    "Healthy Sprouts Bangalore",
+    "Breakfast Catering Bengaluru",
     "Bulk Food Orders Bangalore",
+    "Food Supplier Bengaluru",
   ],
 
   icons: {
@@ -40,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "SK Foods | Corporate Catering & Food Solutions",
     description:
-      "Discover corporate catering, office food solutions, fresh juices, snacks and customised food packages from SK Foods.",
+      "Corporate catering, office food delivery, fresh juices, snacks and customised food packages across Bengaluru.",
     url: "https://sk-foods.co.in",
     siteName: "SK Foods",
     locale: "en_IN",
@@ -51,7 +53,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "SK Foods | Corporate Catering & Food Solutions",
     description:
-      "Corporate catering, office food solutions, fresh juices and snacks by SK Foods.",
+      "Corporate catering, office food delivery, fresh juices and snacks by SK Foods.",
   },
 
   robots: {
@@ -67,13 +69,35 @@ export const metadata: Metadata = {
 const businessSchema = {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
+
+  "@id": "https://sk-foods.co.in/#business",
+
   name: "SK Foods",
   url: "https://sk-foods.co.in",
+
   description:
-    "Corporate catering, office food solutions, fresh juices, snacks and customised food packages in Bengaluru.",
+    "Bengaluru-based catering and food delivery business providing corporate catering, office refreshments, breakfast, snacks, fresh juices, bakery products and bulk food orders.",
+
   email: "info@sk-foods.co.in",
   telephone: "+919603022970",
+
+  identifier: {
+    "@type": "PropertyValue",
+    propertyID: "GSTIN",
+    value: "29CQMPB5209G1ZU",
+  },
+
   address: {
+    "@type": "PostalAddress",
+    streetAddress:
+      "Ground Floor, 1st Main, 6th Cross, B. Narayanapura, Kamadhenu Nagar",
+    addressLocality: "Bengaluru",
+    addressRegion: "Karnataka",
+    postalCode: "560016",
+    addressCountry: "IN",
+  },
+
+  legalAddress: {
     "@type": "PostalAddress",
     streetAddress:
       "No. 38, 1st Floor, Ashwini Layout, 2nd Main Road, Ejipura",
@@ -82,10 +106,12 @@ const businessSchema = {
     postalCode: "560047",
     addressCountry: "IN",
   },
+
   areaServed: {
     "@type": "City",
     name: "Bengaluru",
   },
+
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",

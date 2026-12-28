@@ -144,8 +144,10 @@ export default async function CategoryMenuPage({
         </p>
       </section>
 
-      <MenuSearch initialCategory={category.name} />
+      <MenuSearch
+  key={category.slug}
+  initialCategory={category.name}
+/>
     </main>
   );
 }
-    

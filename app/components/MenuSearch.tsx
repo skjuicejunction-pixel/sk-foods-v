@@ -3,6 +3,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   menuItems,
   menuCategories,
@@ -15,22 +16,35 @@ export default function MenuSearch({
 }: {
   initialCategory?: string;
 }) {
+  const pathname = usePathname();
+
+  // Detect category from the current URL
+  const routeSlug = pathname.split("/").filter(Boolean).pop();
+
+  const routeCategory = menuCategories.find(
+    (category) => category.slug === routeSlug
+  )?.name;
+
+  const selectedCategory = routeCategory || initialCategory;
+
   const [query, setQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState(initialCategory);
+  const [activeCategory, setActiveCategory] = useState(selectedCategory);
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const [visibleCount, setVisibleCount] = useState(24);
 
   const addItem = useCartStore((state) => state.addItem);
   const cartItems = useCartStore((state) => state.items);
 
-useEffect(() => {
-  setActiveCategory(initialCategory);
-}, [initialCategory]);
+  // Update selected category when the URL changes
+  useEffect(() => {
+    setActiveCategory(selectedCategory);
+  }, [selectedCategory]);
 
-useEffect(() => {
-  setVisibleCount(24);
-}, [query, activeCategory]);
+  useEffect(() => {
+    setVisibleCount(24);
+  }, [query, activeCategory]);
 
+  // Filter menu items by search and category
   const results = useMemo(() => {
     let filtered = query.trim()
       ? searchMenuItems(query)
@@ -47,7 +61,10 @@ useEffect(() => {
 
   const visibleItems = results.slice(0, visibleCount);
 
-  const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+  const cartCount = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
 
   function addToCart(item: (typeof menuItems)[number]) {
     const quantity = quantities[item.id] || 1;
@@ -68,10 +85,12 @@ useEffect(() => {
   return (
     <section className="py-12">
       <div className="mx-auto max-w-7xl px-4">
+
         <div className="mb-8 text-center">
           <h2 className="text-3xl font-extrabold text-green-800 md:text-4xl">
             Explore Our Food Menu
           </h2>
+
           <p className="mt-3 text-gray-600">
             Search our complete food menu and add your requirements
             to one quotation cart.
@@ -79,8 +98,10 @@ useEffect(() => {
         </div>
 
         <div className="sticky top-20 z-20 rounded-2xl bg-white p-4 shadow-lg">
+
           <div className="flex items-center gap-3 rounded-xl border border-gray-300 px-4 py-3">
             <span className="text-xl">🔍</span>
+
             <input
               type="search"
               value={query}
@@ -88,6 +109,7 @@ useEffect(() => {
               placeholder="Search Bonda, Chicken 65, Orange Juice..."
               className="w-full bg-transparent text-gray-800 outline-none"
             />
+
             {query && (
               <button
                 type="button"
@@ -100,6 +122,7 @@ useEffect(() => {
           </div>
 
           <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
+
             <button
               type="button"
               onClick={() => setActiveCategory("All Menus")}
@@ -126,10 +149,12 @@ useEffect(() => {
                 {category.name}
               </button>
             ))}
+
           </div>
         </div>
 
         <div className="mb-5 mt-8 flex items-center justify-between gap-3">
+
           <p className="font-semibold text-gray-700">
             {results.length} menu items found
           </p>
@@ -140,21 +165,27 @@ useEffect(() => {
           >
             View Cart ({cartCount}) →
           </Link>
+
         </div>
 
         {results.length === 0 ? (
+
           <div className="rounded-2xl bg-gray-50 p-10 text-center">
+
             <h3 className="text-xl font-bold text-gray-800">
               Item not found?
             </h3>
+
             <p className="mt-2 text-gray-600">
               Tell us what you need. SK Foods will try to arrange
               your requested food item.
             </p>
+
             <button
               type="button"
               onClick={() => {
                 const message = `Hello SK Foods, I am looking for: ${query}`;
+
                 window.open(
                   `https://wa.me/919603022970?text=${encodeURIComponent(message)}`,
                   "_blank"
@@ -164,10 +195,14 @@ useEffect(() => {
             >
               Request Custom Food Item
             </button>
+
           </div>
+
         ) : (
+
           <>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
               {visibleItems.map((item) => {
                 const cartItem = cartItems.find(
                   (cart) => cart.id === item.id
@@ -178,11 +213,14 @@ useEffect(() => {
                     key={item.id}
                     className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm hover:shadow-lg"
                   >
+
                     <div className="flex items-start justify-between gap-2">
+
                       <div>
                         <h3 className="font-bold text-gray-800">
                           {item.name}
                         </h3>
+
                         <p className="mt-1 text-xs text-green-700">
                           {item.section} · {item.category}
                         </p>
@@ -193,9 +231,11 @@ useEffect(() => {
                           In Cart: {cartItem.quantity}
                         </span>
                       )}
+
                     </div>
 
                     <div className="mt-4 flex items-center justify-between gap-3">
+
                       <input
                         type="number"
                         min="1"
@@ -219,14 +259,17 @@ useEffect(() => {
                       >
                         + Add to Cart
                       </button>
+
                     </div>
                   </div>
                 );
               })}
+
             </div>
 
             {results.length > visibleCount && (
               <div className="mt-8 text-center">
+
                 <button
                   type="button"
                   onClick={() =>
@@ -237,14 +280,17 @@ useEffect(() => {
                   Show More Items (
                   {Math.min(24, results.length - visibleCount)} more)
                 </button>
+
               </div>
             )}
+
           </>
         )}
 
         <p className="mt-8 text-center text-sm text-gray-500">
           No prices displayed. Final quotation will be prepared by SK Foods.
         </p>
+
       </div>
     </section>
   );

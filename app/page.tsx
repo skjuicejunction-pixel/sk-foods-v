@@ -1,3 +1,6 @@
+
+import type { Metadata } from "next";
+
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -11,10 +14,15 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import WhatsAppButton from "./components/WhatsAppButton";
 
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://sk-foods.co.in/",
+  },
+};
+
 export default function Home() {
   return (
     <main className="overflow-x-hidden bg-white">
-
       {/* Navigation */}
       <Navbar />
 
@@ -50,7 +58,6 @@ export default function Home() {
 
       {/* Floating WhatsApp */}
       <WhatsAppButton />
-
     </main>
   );
 }
