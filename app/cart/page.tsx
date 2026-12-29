@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useCartStore } from "@/store/cartStore";
 
 export default function CartPage() {
@@ -24,6 +24,7 @@ export default function CartPage() {
 
   if (!mounted) return null;
 
+  // Get today's date in local time
   const today = (() => {
     const now = new Date();
     const year = now.getFullYear();
@@ -33,12 +34,14 @@ export default function CartPage() {
     return `${year}-${month}-${day}`;
   })();
 
+  // Calculate total quantity
   const totalItems = items.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
-  function submitQuote(e: React.FormEvent<HTMLFormElement>) {
+  // Submit quotation request
+  function submitQuote(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (items.length === 0) {
@@ -147,7 +150,8 @@ _Fresh Food. Trusted Service. Lasting Partnerships._
 
     window.open(
       `https://wa.me/919603022970?text=${encodeURIComponent(message)}`,
-      "_blank"
+      "_blank",
+      "noopener,noreferrer"
     );
   }
 
@@ -168,12 +172,12 @@ _Fresh Food. Trusted Service. Lasting Partnerships._
 
         {/* Selected Cart Items */}
         <section className="rounded-2xl bg-white p-6 shadow-lg md:p-8">
-          <div className="mb-6 flex items-center justify-between">
+          <div className="mb-6 flex items-center justify-between gap-3">
             <h2 className="text-2xl font-bold text-green-800">
               Selected Menu Items
             </h2>
 
-            <span className="rounded-full bg-green-100 px-4 py-2 font-semibold text-green-800">
+            <span className="shrink-0 rounded-full bg-green-100 px-4 py-2 font-semibold text-green-800">
               {totalItems} Items
             </span>
           </div>
@@ -196,10 +200,11 @@ _Fresh Food. Trusted Service. Lasting Partnerships._
               {items.map((item) => (
                 <div
                   key={item.id}
-                  className="flex flex-wrap items-center justify-between gap-4 rounded-xl border p-4"
+                  className="flex flex-col gap-4 rounded-xl border border-gray-200 p-4 sm:flex-row sm:items-center sm:justify-between"
                 >
-                  <div className="flex-1">
-                    <h3 className="font-bold text-gray-800">
+                  {/* Product Details */}
+                  <div className="min-w-0 flex-1">
+                    <h3 className="break-words font-bold text-gray-800">
                       {item.name}
                     </h3>
 
@@ -208,26 +213,30 @@ _Fresh Food. Trusted Service. Lasting Partnerships._
                     </p>
                   </div>
 
-                  <input
-                    type="number"
-                    min="1"
-                    value={item.quantity}
-                    onChange={(e) =>
-                      updateQuantity(
-                        item.id,
-                        Math.max(1, Number(e.target.value))
-                      )
-                    }
-                    className="w-20 rounded-lg border p-2 text-center text-gray-800"
-                  />
+                  {/* Quantity and Remove Buttons */}
+                  <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end sm:gap-3">
+                    <input
+                      type="number"
+                      min="1"
+                      value={item.quantity}
+                      onChange={(e) =>
+                        updateQuantity(
+                          item.id,
+                          Math.max(1, Number(e.target.value))
+                        )
+                      }
+                      aria-label={`Quantity for ${item.name}`}
+                      className="w-20 shrink-0 rounded-lg border border-gray-300 p-2 text-center text-gray-800 sm:w-24"
+                    />
 
-                  <button
-                    type="button"
-                    onClick={() => removeItem(item.id)}
-                    className="rounded-lg bg-red-50 px-4 py-2 font-semibold text-red-600 hover:bg-red-100"
-                  >
-                    Remove
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => removeItem(item.id)}
+                      className="min-w-[104px] shrink-0 rounded-lg bg-red-50 px-4 py-2 font-semibold text-red-600 hover:bg-red-100 sm:min-w-[112px]"
+                    >
+                      Remove
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
